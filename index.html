@@ -6,7 +6,8 @@
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>J.A.R.V.I.S.</title>
+<title>JARVIS
+.</title>
 
 <style>
 
@@ -38,7 +39,8 @@ p{line-height:1.6;color:#b9d9ed}
 
 <h2 id="status">Good evening, Sir.</h2>
 
-<p id="message">J.A.R.V.I.S. is online and ready. How may I assist you?</p>
+<p id="message">jarvis
+is online and ready. How may I assist you?</p>
 
 <select id="lang" onchange="changeLang()">
 
@@ -68,7 +70,7 @@ lang=document.getElementById("lang").value;
 
 document.getElementById("message").textContent=
 
-lang==="ar-SA"?"مساء الخير يا سيدي. جارفيس جاهز لمساعدتك.":"Good evening, Sir. J.A.R.V.I.S. is online and ready. How may I assist you?";
+lang==="ar-SA"?"مساء الخير يا سيدي. جارفيس جاهز لمساعدتك.":"Good evening, Sir. JARVIS. is online and ready. How may I assist you?";
 
 }
 
@@ -84,7 +86,7 @@ u.lang=lang;u.rate=.9;u.pitch=.8;
 
 speechSynthesis.speak(u);
 
-document.getElementById("status").textContent="J.A.R.V.I.S. SPEAKING";
+document.getElementById("status").textContent="JARVIS SPEAKING";
 
 u.onend=()=>document.getElementById("status").textContent="VOICE SYSTEM READY";
 
