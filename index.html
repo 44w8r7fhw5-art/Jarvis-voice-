@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>J.A.R.V.I.S.</title>
+
+<style>
+
+body{margin:0;background:#041329;color:#eafaff;font-family:Arial;text-align:center;padding:25px}
+
+h1{color:#51d9ff;letter-spacing:5px;margin-top:35px}
+
+.core{margin:45px auto;width:145px;height:145px;border:3px solid #51d9ff;border-radius:50%;box-shadow:0 0 35px #00aaff;display:grid;place-items:center;font-size:45px;color:#51d9ff}
+
+.panel{background:#0b2342;border:1px solid #17618c;border-radius:16px;padding:20px;margin:18px auto;max-width:450px}
+
+button,select{width:100%;padding:15px;margin:8px 0;border-radius:10px;border:1px solid #51d9ff;background:#0b4770;color:white;font-size:16px}
+
+p{line-height:1.6;color:#b9d9ed}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>J.A.R.V.I.S.</h1>
+
+<p>PERSONAL AI VOICE INTERFACE</p>
+
+<div class="core">J</div>
+
+<div class="panel">
+
+<h2 id="status">Good evening, Sir.</h2>
+
+<p id="message">J.A.R.V.I.S. is online and ready. How may I assist you?</p>
+
+<select id="lang" onchange="changeLang()">
+
+<option value="en-US">English — United States</option>
+
+<option value="ar-SA">العربية — السعودية</option>
+
+</select>
+
+<button onclick="speak()">▶ PLAY GREETING</button>
+
+<button onclick="listen()">🎙 ACTIVATE MICROPHONE</button>
+
+<button onclick="stopVoice()">■ STOP VOICE</button>
+
+<p id="result">Voice system ready.</p>
+
+</div>
+
+<script>
+
+let lang="en-US";
+
+function changeLang(){
+
+lang=document.getElementById("lang").value;
+
+document.getElementById("message").textContent=
+
+lang==="ar-SA"?"مساء الخير يا سيدي. جارفيس جاهز لمساعدتك.":"Good evening, Sir. J.A.R.V.I.S. is online and ready. How may I assist you?";
+
+}
+
+function speak(){
+
+if(!window.speechSynthesis){alert("Speech is not supported in this browser.");return;}
+
+speechSynthesis.cancel();
+
+let u=new SpeechSynthesisUtterance(document.getElementById("message").textContent);
+
+u.lang=lang;u.rate=.9;u.pitch=.8;
+
+speechSynthesis.speak(u);
+
+document.getElementById("status").textContent="J.A.R.V.I.S. SPEAKING";
+
+u.onend=()=>document.getElementById("status").textContent="VOICE SYSTEM READY";
+
+}
+
+function stopVoice(){speechSynthesis.cancel();document.getElementById("status").textContent="VOICE STOPPED";}
+
+function listen(){
+
+let R=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+if(!R){document.getElementById("result").textContent="Microphone transcription is not supported in this browser.";return;}
+
+let r=new R();r.lang=lang;r.continuous=false;
+
+r.onresult=e=>document.getElementById("result").textContent="You said: "+e.results[0][0].transcript;
+
+r.onerror=e=>document.getElementById("result").textContent="Microphone error: "+e.error;
+
+r.start();document.getElementById("result").textContent="Listening...";}
+
+</script>
+</body>
+</html>
